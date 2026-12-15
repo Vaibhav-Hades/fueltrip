@@ -1,0 +1,14 @@
+category,brand,model,status,notes
+motorcycle,Royal Enfield,Classic 350,to_source,Variants and figures need primary sources
+motorcycle,Royal Enfield,Hunter 350,to_source,
+motorcycle,Honda,SP 125,to_source,
+motorcycle,Bajaj,Pulsar 150,to_source,
+motorcycle,TVS,Apache RTR 160,to_source,
+scooter,Honda,Activa 6G,to_source,
+scooter,TVS,Jupiter,to_source,
+scooter,Suzuki,Access 125,to_source,
+car,Maruti Suzuki,Swift,to_source,
+car,Hyundai,Creta (petrol),to_source,
+car,Tata,Nexon (petrol),to_source,
+car,Honda,City (petrol),to_source,
+car,Hyundai,i20 (petrol),to_source,

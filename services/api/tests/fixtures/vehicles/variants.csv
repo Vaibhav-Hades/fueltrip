@@ -1,0 +1,6 @@
+brand_slug,model_slug,name,slug,engine_cc,fuel_type,transmission,model_year_from,model_year_to,model_year_verified,spec_source_url
+test-fixture-motors,fixture-motorcycle,Fixture variant with official figure,official,350,petrol,manual,,,false,
+test-fixture-motors,fixture-motorcycle,Fixture variant with independent test only,independent-only,350,petrol,manual,,,false,
+test-fixture-motors,fixture-scooter,Fixture scooter variant,std,110,petrol,cvt,,,false,
+test-fixture-motors,fixture-car,Fixture car variant,std,1200,petrol,manual,,,false,
+test-fixture-motors,fixture-car,Fixture car variant without mileage,no-data,1200,petrol,manual,,,false,

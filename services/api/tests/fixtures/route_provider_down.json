@@ -1,0 +1,1 @@
+{"_comment": "TEST-ONLY FIXTURE: unreachable provider case", "start": {"lat": 12.9716, "lon": 77.5946}, "destination": {"lat": 13.0827, "lon": 80.2707}, "unavailable": true}

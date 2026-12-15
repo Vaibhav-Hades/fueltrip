@@ -1,0 +1,7 @@
+brand_slug,model_slug,variant_slug,kmpl,category,source_url,source_organization,source_type,test_methodology,verified_on,reviewer,review_status,notes
+test-fixture-motors,fixture-motorcycle,official,40.00,official_claimed,https://fixtures.invalid/official-motorcycle,TEST FIXTURE,test_fixture,Fixture only,2026-12-15,test-suite,approved,TEST-ONLY value
+test-fixture-motors,fixture-motorcycle,official,36.00,independent_test,https://fixtures.invalid/independent-motorcycle,TEST FIXTURE,test_fixture,Fixture only,2026-12-15,test-suite,approved,TEST-ONLY value
+test-fixture-motors,fixture-motorcycle,independent-only,30.00,independent_test,https://fixtures.invalid/independent-only,TEST FIXTURE,test_fixture,Fixture only,2026-12-15,test-suite,approved,TEST-ONLY value
+test-fixture-motors,fixture-motorcycle,official,99.00,official_claimed,https://fixtures.invalid/pending,TEST FIXTURE,test_fixture,Fixture only,,,pending,Pending rows must never be used
+test-fixture-motors,fixture-scooter,std,50.00,official_claimed,https://fixtures.invalid/official-scooter,TEST FIXTURE,test_fixture,Fixture only,2026-12-15,test-suite,approved,TEST-ONLY value
+test-fixture-motors,fixture-car,std,18.00,official_claimed,https://fixtures.invalid/official-car,TEST FIXTURE,test_fixture,Fixture only,2026-12-15,test-suite,approved,TEST-ONLY value

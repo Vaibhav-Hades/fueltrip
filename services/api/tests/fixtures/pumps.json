@@ -1,0 +1,47 @@
+{
+ "_comment": "TEST-ONLY FIXTURE pumps placed relative to the recorded fixture route. Not real stations.",
+ "pumps": [
+  {
+   "source_record_id": "fx-1",
+   "lat": 17.436271,
+   "lon": 78.513339,
+   "name": "TEST FIXTURE Pump A",
+   "brand_raw": "Indian Oil"
+  },
+  {
+   "source_record_id": "fx-2",
+   "lat": 17.39805,
+   "lon": 78.578173,
+   "name": null,
+   "brand_raw": "HPCL"
+  },
+  {
+   "source_record_id": "fx-3",
+   "lat": 17.453426,
+   "lon": 78.65816,
+   "name": "TEST FIXTURE Pump C (1.8 km off)",
+   "brand_raw": "Bharat Petroleum"
+  },
+  {
+   "source_record_id": "fx-4",
+   "lat": 17.502144,
+   "lon": 78.844364,
+   "name": "TEST FIXTURE Pump D",
+   "brand_raw": null
+  },
+  {
+   "source_record_id": "fx-5",
+   "lat": 17.502383,
+   "lon": 78.844233,
+   "name": "TEST FIXTURE Pump D duplicate",
+   "brand_raw": null
+  },
+  {
+   "source_record_id": "fx-6",
+   "lat": 17.483706,
+   "lon": 78.568203,
+   "name": "TEST FIXTURE Pump far away",
+   "brand_raw": "Shell"
+  }
+ ]
+}

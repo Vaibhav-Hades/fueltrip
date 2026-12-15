@@ -1,0 +1,55 @@
+{
+ "_comment": "TEST-ONLY FIXTURE places for the fixture geocoder.",
+ "places": [
+  {
+   "name": "Secunderabad",
+   "label": "Secunderabad, Hyderabad, Telangana",
+   "lat": 17.4399,
+   "lon": 78.5011,
+   "kind": "suburb",
+   "state": "Telangana",
+   "district": "Hyderabad",
+   "country_code": "IN"
+  },
+  {
+   "name": "Bhongir",
+   "label": "Bhongir, Yadadri Bhuvanagiri, Telangana",
+   "lat": 17.513,
+   "lon": 78.8888,
+   "kind": "town",
+   "state": "Telangana",
+   "district": "Yadadri Bhuvanagiri",
+   "country_code": "IN"
+  },
+  {
+   "name": "Bengaluru",
+   "label": "Bengaluru, Karnataka",
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "kind": "city",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "country_code": "IN"
+  },
+  {
+   "name": "Chennai",
+   "label": "Chennai, Tamil Nadu",
+   "lat": 13.0827,
+   "lon": 80.2707,
+   "kind": "city",
+   "state": "Tamil Nadu",
+   "district": "Chennai",
+   "country_code": "IN"
+  },
+  {
+   "name": "Nowhere Island",
+   "label": "Nowhere Island (no road)",
+   "lat": 10.0,
+   "lon": 92.0,
+   "kind": "island",
+   "state": null,
+   "district": null,
+   "country_code": "IN"
+  }
+ ]
+}

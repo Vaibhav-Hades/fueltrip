@@ -1,0 +1,15 @@
+{
+ "_comment": "TEST-ONLY FIXTURE prices. NOT real petrol prices. Never load outside tests/dev.",
+ "region": "Telangana",
+ "verified_source_name": "TEST FIXTURE price source",
+ "rows": [
+  {
+   "price_inr": "100.00",
+   "days_ago": 1
+  },
+  {
+   "price_inr": "100.50",
+   "days_ago": 0
+  }
+ ]
+}

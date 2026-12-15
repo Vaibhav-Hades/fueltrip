@@ -1,0 +1,4 @@
+brand_slug,name,slug,category
+test-fixture-motors,Fixture Motorcycle (not a real vehicle),fixture-motorcycle,motorcycle
+test-fixture-motors,Fixture Scooter (not a real vehicle),fixture-scooter,scooter
+test-fixture-motors,Fixture Car (not a real vehicle),fixture-car,car
