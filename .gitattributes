@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.zip binary
+*.pbf binary
+*.jar binary
+# The legacy prototype is preserved byte-for-byte: no line-ending conversion.
+legacy/** -text
+Bunkly/** -text

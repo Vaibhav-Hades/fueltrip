@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Bunkly – How much petrol do I need?</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo">⛽ <b>Bunkly</b></div>
+  <p class="tag">How much petrol do I need for my trip?</p>
+  <div id="price-pill" class="pill" hidden></div>
+  <svg class="road" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q100 5 200 35 T400 25 V60 H0Z" fill="#f1f5f9"/><path d="M0 40 Q100 5 200 35 T400 25" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 9" opacity=".8"/></svg>
+</header>
+
+<main>
+  <form id="form" class="card" autocomplete="off">
+    <div class="field">
+      <label for="from"><span class="num">1</span> Starting point</label>
+      <div class="row">
+        <input id="from" type="text" placeholder="Detecting your location…" inputmode="text">
+        <button type="button" id="locate" class="icon-btn" title="Use my current location" aria-label="Use my current location">📍</button>
+      </div>
+      <ul id="from-list" class="suggest" hidden></ul>
+      <small id="from-hint" class="hint"></small>
+    </div>
+
+    <div class="field">
+      <label for="to"><span class="num">2</span> Where do you want to go?</label>
+      <input id="to" type="text" placeholder="Type a city, town or place" inputmode="text">
+      <ul id="to-list" class="suggest" hidden></ul>
+    </div>
+
+    <div class="field">
+      <label for="vehicle"><span class="num">3</span> Your bike or car</label>
+      <input id="vehicle" list="vehicle-options" type="text" placeholder="e.g. Royal Enfield Classic 350">
+      <datalist id="vehicle-options"></datalist>
+      <small class="hint">Pick from the list. If yours is not there, type any name and set the mileage below.</small>
+    </div>
+
+    <details class="more">
+      <summary>Adjust mileage (optional)</summary>
+      <div class="grid2">
+        <div>
+          <label for="kmpl">Mileage (km per litre)</label>
+          <input id="kmpl" type="number" min="3" max="120" step="0.5" inputmode="decimal">
+        </div>
+        <div>
+          <label for="fuel">Fuel</label>
+          <select id="fuel"><option value="petrol">Petrol</option><option value="diesel">Diesel</option></select>
+        </div>
+      </div>
+      <small class="hint">Mileage is filled in from our list. Change it if you know your real number. Fuel prices are updated by us every morning.</small>
+    </details>
+
+    <button type="submit" id="go" class="primary">Find how much petrol I need</button>
+    <p id="error" class="error" role="alert" hidden></p>
+  </form>
+
+  <section id="result" hidden>
+    <div class="card big">
+      <div class="route-line"><span id="r-from"></span> <i>→</i> <span id="r-to"></span></div>
+      <div class="litres"><span id="r-litres">0</span><small> litres</small></div>
+      <p class="sub">of <b id="r-fuel">petrol</b> needed &middot; about <b id="r-cost">₹0</b></p>
+      <p class="priceline" id="r-price"></p>
+      <div class="chips">
+        <div><b id="r-dist">0</b><span>km distance</span></div>
+        <div><b id="r-time">0</b><span>driving time</span></div>
+        <div><b id="r-rec">0</b><span>litres with 10% spare</span></div>
+      </div>
+      <p class="note" id="r-note"></p>
+    </div>
+
+    <div class="card">
+      <h2>🔍 Same trip, other vehicles</h2>
+      <p class="status">Every vehicle has a different mileage, so the fuel and cost change. Your vehicle is highlighted.</p>
+      <ul id="cmp" class="cmp"></ul>
+      <p class="note" id="cmp-note"></p>
+    </div>
+
+    <div class="card">
+      <h2>⛽ Petrol bunks on your way</h2>
+      <p id="p-status" class="status">Searching for petrol bunks along your route…</p>
+      <div id="live" class="live" hidden></div>
+      <div id="p-summary" hidden></div>
+      <div id="map"></div>
+      <ol id="p-list" class="pumps"></ol>
+      <p class="credit">Pump data: OpenStreetMap contributors and Overture Maps. Some pumps may be missing, so always keep a little extra fuel.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Bunkly &middot; Estimates only. Real mileage changes with traffic, load, road and riding style.</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="vehicles.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

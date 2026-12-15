@@ -1,0 +1,32 @@
+{
+  "updated": "2026-12-13",
+  "source": "seed",
+  "note": "SEED VALUES: approximate metro prices (Rs/litre). The daily updater (scripts/update-prices.mjs) overwrites this file every morning.",
+  "cities": [
+    {"name":"Delhi","state":"Delhi","lat":28.6139,"lon":77.2090,"petrol":94.72,"diesel":87.62},
+    {"name":"Mumbai","state":"Maharashtra","lat":19.0760,"lon":72.8777,"petrol":103.44,"diesel":89.97},
+    {"name":"Pune","state":"Maharashtra","lat":18.5204,"lon":73.8567,"petrol":103.9,"diesel":90.4},
+    {"name":"Nagpur","state":"Maharashtra","lat":21.1458,"lon":79.0882,"petrol":104.0,"diesel":90.5},
+    {"name":"Kolkata","state":"West Bengal","lat":22.5726,"lon":88.3639,"petrol":105.41,"diesel":92.02},
+    {"name":"Chennai","state":"Tamil Nadu","lat":13.0827,"lon":80.2707,"petrol":100.75,"diesel":92.34},
+    {"name":"Coimbatore","state":"Tamil Nadu","lat":11.0168,"lon":76.9558,"petrol":101.0,"diesel":92.6},
+    {"name":"Madurai","state":"Tamil Nadu","lat":9.9252,"lon":78.1198,"petrol":101.2,"diesel":92.8},
+    {"name":"Bengaluru","state":"Karnataka","lat":12.9716,"lon":77.5946,"petrol":102.86,"diesel":88.94},
+    {"name":"Hyderabad","state":"Telangana","lat":17.3850,"lon":78.4867,"petrol":107.41,"diesel":95.65},
+    {"name":"Visakhapatnam","state":"Andhra Pradesh","lat":17.6868,"lon":83.2185,"petrol":108.5,"diesel":96.3},
+    {"name":"Vijayawada","state":"Andhra Pradesh","lat":16.5062,"lon":80.6480,"petrol":108.3,"diesel":96.1},
+    {"name":"Thiruvananthapuram","state":"Kerala","lat":8.5241,"lon":76.9366,"petrol":107.5,"diesel":96.5},
+    {"name":"Kochi","state":"Kerala","lat":9.9312,"lon":76.2673,"petrol":106.5,"diesel":95.5},
+    {"name":"Ahmedabad","state":"Gujarat","lat":23.0225,"lon":72.5714,"petrol":94.49,"diesel":90.17},
+    {"name":"Jaipur","state":"Rajasthan","lat":26.9124,"lon":75.7873,"petrol":104.7,"diesel":90.2},
+    {"name":"Lucknow","state":"Uttar Pradesh","lat":26.8467,"lon":80.9462,"petrol":94.69,"diesel":87.8},
+    {"name":"Bhopal","state":"Madhya Pradesh","lat":23.2599,"lon":77.4126,"petrol":106.5,"diesel":91.8},
+    {"name":"Patna","state":"Bihar","lat":25.5941,"lon":85.1376,"petrol":105.2,"diesel":92.0},
+    {"name":"Bhubaneswar","state":"Odisha","lat":20.2961,"lon":85.8245,"petrol":101.0,"diesel":92.6},
+    {"name":"Chandigarh","state":"Chandigarh","lat":30.7333,"lon":76.7794,"petrol":94.3,"diesel":82.45},
+    {"name":"Guwahati","state":"Assam","lat":26.1445,"lon":91.7362,"petrol":97.0,"diesel":90.0},
+    {"name":"Ranchi","state":"Jharkhand","lat":23.3441,"lon":85.3096,"petrol":97.8,"diesel":92.6},
+    {"name":"Dehradun","state":"Uttarakhand","lat":30.3165,"lon":78.0322,"petrol":93.4,"diesel":88.0},
+    {"name":"Panaji","state":"Goa","lat":15.4909,"lon":73.8278,"petrol":96.0,"diesel":88.0}
+  ]
+}

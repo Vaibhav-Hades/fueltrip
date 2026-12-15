@@ -1,0 +1,32 @@
+# tooling
+.tools/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+# environment and secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+# local data and build artefacts
+infra/volumes/
+data/raw/
+data/staging/
+benchmarks/results/raw/
+apps/web/android/app/build/
+apps/web/android/.gradle/
+apps/web/android/build/

@@ -1,0 +1,10 @@
+{
+  "name": "Bunkly - Petrol Calculator",
+  "short_name": "Bunkly",
+  "description": "Find how much petrol you need for your trip and where the petrol bunks are on the way.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}
