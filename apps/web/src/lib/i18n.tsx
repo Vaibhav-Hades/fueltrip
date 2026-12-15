@@ -35,6 +35,8 @@ function initialLocale(): Locale {
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
+  // The saved locale lives in browser storage, which only exists after mount in a static export (hydration-safe).
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of device storage after mount
   useEffect(() => setLocaleState(initialLocale()), []);
   useEffect(() => {
     document.documentElement.lang = locale;

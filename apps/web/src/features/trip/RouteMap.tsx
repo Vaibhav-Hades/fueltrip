@@ -29,7 +29,19 @@ const youIcon = L.divIcon({ className: "ft-pin", html: '<div class="ft-you"></di
 function FitBounds({ coords }: { coords: [number, number][] }) {
   const map = useMap();
   useEffect(() => {
-    if (coords.length > 1) map.fitBounds(L.latLngBounds(coords), { padding: [24, 24] });
+    if (coords.length < 2) return;
+    const bounds = L.latLngBounds(coords);
+    const fit = () => {
+      map.invalidateSize();
+      map.fitBounds(bounds, { padding: [24, 24] });
+    };
+    fit();
+    // The container can change size after first render (fonts, layout, WebView); refit when it does.
+    const el = map.getContainer();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => fit()) : null;
+    ro?.observe(el);
+    const t = setTimeout(fit, 300);
+    return () => { ro?.disconnect(); clearTimeout(t); };
   }, [coords, map]);
   return null;
 }

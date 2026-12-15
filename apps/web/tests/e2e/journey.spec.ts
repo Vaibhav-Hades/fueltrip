@@ -86,6 +86,10 @@ test.describe("FuelTrip journey (test fixtures)", () => {
     await expect(page.getByTestId("pump-details")).toContainText("Not verified as open");
     await expect(page.getByTestId("pump-details")).toContainText("straight-line");
 
+    // No horizontal overflow on a phone-sized screen
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+
     // Recent trip saved locally
     await page.goto("/recent/");
     await expect(page.getByText(/Secunderabad → Bhongir/)).toBeVisible();

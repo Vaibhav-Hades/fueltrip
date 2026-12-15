@@ -29,6 +29,8 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [trip, setTripState] = useState<TripRequest | null>(null);
   const [route, setRouteState] = useState<RouteResult | null>(null);
   const [ready, setReady] = useState(false);
+  // One-time restore from sessionStorage after mount (storage is not available during the static build).
+  /* eslint-disable react-hooks/set-state-in-effect -- hydration-safe one-time read of device storage */
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem(KEY);
@@ -42,6 +44,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
     }
     setReady(true);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
   const persist = (t: TripRequest | null, r: RouteResult | null) => {
     try {
       sessionStorage.setItem(KEY, JSON.stringify({ trip: t, route: r }));

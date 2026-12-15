@@ -12,39 +12,55 @@ const selectClass = `${inputClass} disabled:bg-surface disabled:text-muted`;
 
 export function VehiclePicker({ value, onChange }: { value: VehicleChoice; onChange: (v: VehicleChoice) => void }) {
   const t = useTranslations();
-  const [brands, setBrands] = useState<Brand[] | null>(null);
-  const [models, setModels] = useState<Model[]>([]);
-  const [variants, setVariants] = useState<Variant[]>([]);
+  // Results are cached by request key; "loading" is derived (no synchronous setState inside effects).
+  const [brandsBy, setBrandsBy] = useState<Record<string, Brand[]>>({});
+  const [modelsBy, setModelsBy] = useState<Record<string, Model[]>>({});
+  const [variantsBy, setVariantsBy] = useState<Record<string, Variant[]>>({});
+  const [foundBy, setFoundBy] = useState<Record<string, Model[]>>({});
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
   const [query, setQuery] = useState("");
-  const [found, setFound] = useState<Model[] | null>(null);
-  const [error, setError] = useState(false);
 
-  // Brands per category
+  const brandKey = value.category;
+  const modelKey = value.brandId ? `${value.category}:${value.brandId}` : "";
+  const variantKey = value.modelId ?? "";
+  const q = query.trim();
+  const searchKey = q.length >= 2 ? `${value.category}:${q.toLowerCase()}` : "";
+
   useEffect(() => {
     let live = true;
-    setBrands(null);
-    setError(false);
-    api.brands(value.category).then((b) => live && setBrands(b)).catch(() => live && (setBrands([]), setError(true)));
+    api.brands(value.category)
+      .then((b) => live && setBrandsBy((m) => ({ ...m, [brandKey]: b })))
+      .catch(() => live && setFailed((f) => ({ ...f, [`b:${brandKey}`]: true })));
     return () => { live = false; };
-  }, [value.category]);
+  }, [value.category, brandKey]);
 
   useEffect(() => {
-    if (!value.brandId) return setModels([]);
-    api.models({ brand_id: value.brandId, category: value.category }).then(setModels).catch(() => setError(true));
-  }, [value.brandId, value.category]);
+    if (!modelKey || !value.brandId) return;
+    api.models({ brand_id: value.brandId, category: value.category })
+      .then((ms) => setModelsBy((m) => ({ ...m, [modelKey]: ms })))
+      .catch(() => setFailed((f) => ({ ...f, [`m:${modelKey}`]: true })));
+  }, [modelKey, value.brandId, value.category]);
 
   useEffect(() => {
-    if (!value.modelId) return setVariants([]);
-    api.variants(value.modelId).then(setVariants).catch(() => setError(true));
-  }, [value.modelId]);
+    if (!variantKey) return;
+    api.variants(variantKey)
+      .then((vs) => setVariantsBy((m) => ({ ...m, [variantKey]: vs })))
+      .catch(() => setFailed((f) => ({ ...f, [`v:${variantKey}`]: true })));
+  }, [variantKey]);
 
-  // Search across brand/model names
   useEffect(() => {
-    const q = query.trim();
-    if (q.length < 2) return setFound(null);
-    const h = setTimeout(() => api.models({ q, category: value.category }).then(setFound).catch(() => setFound([])), 300);
+    if (!searchKey) return;
+    const h = setTimeout(() => api.models({ q, category: value.category })
+      .then((ms) => setFoundBy((m) => ({ ...m, [searchKey]: ms })))
+      .catch(() => setFoundBy((m) => ({ ...m, [searchKey]: [] }))), 300);
     return () => clearTimeout(h);
-  }, [query, value.category]);
+  }, [searchKey, q, value.category]);
+
+  const error = !!(failed[`b:${brandKey}`] || (modelKey && failed[`m:${modelKey}`]) || (variantKey && failed[`v:${variantKey}`]));
+  const brands: Brand[] | null = brandsBy[brandKey] ?? (failed[`b:${brandKey}`] ? [] : null);
+  const models = modelKey ? (modelsBy[modelKey] ?? []) : [];
+  const variants = useMemo(() => (variantKey ? (variantsBy[variantKey] ?? []) : []), [variantKey, variantsBy]);
+  const found: Model[] | null = searchKey ? (foundBy[searchKey] ?? null) : null;
 
   const variant = useMemo(() => variants.find((v) => v.id === value.variantId), [variants, value.variantId]);
   const set = (patch: Partial<VehicleChoice>) => onChange({ ...value, ...patch });
@@ -74,7 +90,7 @@ export function VehiclePicker({ value, onChange }: { value: VehicleChoice; onCha
                 {found.slice(0, 8).map((m) => (
                   <li key={m.id}>
                     <button type="button" className="w-full rounded-xl px-3 py-2 text-left hover:bg-navy-100"
-                      onClick={() => { setQuery(""); setFound(null); onChange({ ...value, brandId: m.brand_id, brandName: m.brand_name, modelId: m.id, modelName: m.name, variantId: undefined, variantName: undefined }); }}>
+                      onClick={() => { setQuery(""); onChange({ ...value, brandId: m.brand_id, brandName: m.brand_name, modelId: m.id, modelName: m.name, variantId: undefined, variantName: undefined }); }}>
                       <span className="font-medium">{m.brand_name} {m.name}</span>
                       {m.is_test_fixture && <span className="ml-2"><Badge tone="test">{t("app.testData")}</Badge></span>}
                     </button>

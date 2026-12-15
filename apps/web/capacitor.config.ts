@@ -12,7 +12,9 @@ const config: CapacitorConfig = {
   appName: "FuelTrip",
   webDir: "out",
   server: {
-    androidScheme: "https",
+    // Dev builds talk to a plain-HTTP local API, so the WebView origin must also be http (no mixed content).
+    // Release builds keep https://localhost and require an HTTPS API.
+    androidScheme: dev ? "http" : "https",
     ...(dev ? { cleartext: true } : {}),
   },
   android: {

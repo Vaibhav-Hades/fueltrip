@@ -39,11 +39,7 @@ export function PlaceSearch({ id, label, placeholder, value, onChange, bias, ado
   useEffect(() => {
     if (!typed.current) return;
     const q = text.trim();
-    if (q.length < 3) {
-      setResults([]);
-      setError(null);
-      return;
-    }
+    if (q.length < 3) return; // short input: results are hidden at render time
     const handle = setTimeout(async () => {
       ctrl.current?.abort();
       const c = new AbortController();
@@ -66,6 +62,10 @@ export function PlaceSearch({ id, label, placeholder, value, onChange, bias, ado
     }, 350);
     return () => clearTimeout(handle);
   }, [text, locale, bias, t]);
+
+  const longEnough = text.trim().length >= 3;
+  const shown = longEnough ? results : [];
+  const shownError = longEnough ? error : null;
 
   const pick = (p: Place) => {
     typed.current = false;
@@ -96,23 +96,23 @@ export function PlaceSearch({ id, label, placeholder, value, onChange, bias, ado
             setText(e.target.value);
             if (value) onChange(null);
           }}
-          onFocus={() => results.length && setOpen(true)}
+          onFocus={() => shown.length && setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
           onKeyDown={(e) => {
-            if (!open || !results.length) return;
-            if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(results.length - 1, a + 1)); }
+            if (!open || !shown.length) return;
+            if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(shown.length - 1, a + 1)); }
             if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
-            if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(results[active]); }
+            if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(shown[active]); }
             if (e.key === "Escape") setOpen(false);
           }}
         />
         {busy && <Spinner className="absolute right-3 h-5 w-5 text-muted" />}
         {adornment}
       </div>
-      {open && (results.length > 0 || error) && (
+      {open && (shown.length > 0 || shownError) && (
         <ul id={listId} role="listbox"
           className="animate-in absolute z-[1100] mt-2 max-h-72 w-full overflow-auto rounded-2xl border border-line bg-white p-1 shadow-xl">
-          {results.map((p, i) => (
+          {shown.map((p, i) => (
             <li key={`${p.lat},${p.lon},${i}`} id={`${listId}-${i}`} role="option" aria-selected={i === active}
               className={`cursor-pointer rounded-xl px-3 py-2.5 ${i === active ? "bg-navy-100" : "hover:bg-navy-100"}`}
               onMouseDown={(e) => { e.preventDefault(); pick(p); }}>
@@ -120,8 +120,8 @@ export function PlaceSearch({ id, label, placeholder, value, onChange, bias, ado
               <p className="text-xs text-muted">{p.label}</p>
             </li>
           ))}
-          {error && <li className="px-3 py-2.5 text-sm text-muted" role="option" aria-selected={false}>{error}</li>}
-          {results.length > 0 && <li className="px-3 pb-1 pt-2 text-[10px] text-muted" aria-hidden>{t("search.attribution")}</li>}
+          {shownError && <li className="px-3 py-2.5 text-sm text-muted" role="option" aria-selected={false}>{shownError}</li>}
+          {shown.length > 0 && <li className="px-3 pb-1 pt-2 text-[10px] text-muted" aria-hidden>{t("search.attribution")}</li>}
         </ul>
       )}
     </div>

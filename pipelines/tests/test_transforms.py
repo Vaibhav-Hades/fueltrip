@@ -79,3 +79,28 @@ def test_fixture_rows_rejected_from_production_catalogue():
 def test_production_catalogue_is_valid():
     repo = Path(__file__).resolve().parents[2]
     assert validate_dir(repo / "data" / "vehicles") == []
+
+
+@pytest.mark.parametrize("name,brand,expected", [
+    ("GoMechanic - Car Service & Repair", None, True),
+    ("Sri Sai Tyres", None, True),
+    ("GoMechanic Hyderabad (H.Q.)", None, True),
+    ("Raju Petrol Bunk & Service Station", None, False),   # mentions fuel: kept
+    ("HP Auto Care Service", "hindustan_petroleum", False), # fuel brand: kept
+    ("Indian Oil", "indian_oil", False),
+    (None, None, False),                                     # unknown name: kept, never invented
+    ("Krishna Filling Station", None, False),
+])
+def test_non_fuel_business_filter(name, brand, expected):
+    from fueltrip_pipelines.transform import looks_non_fuel
+    assert looks_non_fuel(name, brand) is expected
+
+
+def test_validate_filters_non_fuel_only_when_enabled():
+    recs = [PumpRecord("a", 17.4, 78.5, name="GoMechanic - Car Service"),
+            PumpRecord("b", 17.4, 78.6, name="Indian Oil")]
+    rep = ValidationReport()
+    assert len(list(validate(recs, rep))) == 2
+    rep2 = ValidationReport()
+    assert [r.source_record_id for r in validate(recs, rep2, filter_non_fuel=True)] == ["b"]
+    assert rep2.rejected_non_fuel_business == 1

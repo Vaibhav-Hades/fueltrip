@@ -49,7 +49,7 @@ export function StartLocation({ value, onChange }: { value: SavedPlace | null; o
   return (
     <div className="space-y-2">
       <PlaceSearch id="from" testId="from-input" label={t("planner.from")} placeholder={t("planner.fromPlaceholder")}
-        value={value} onChange={onChange}
+        value={value} onChange={(p) => { if (p) setMsg(null); onChange(p); }}
         adornment={
           <button type="button" onClick={locate} disabled={busy} data-testid="locate"
             className="flex min-h-12 shrink-0 items-center gap-1.5 rounded-2xl border border-line bg-white px-3 text-sm font-semibold text-navy-800 hover:bg-navy-100"

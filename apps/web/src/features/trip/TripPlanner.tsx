@@ -124,7 +124,7 @@ export function TripPlanner() {
         )}
         {error && <Notice tone="error">{error}</Notice>}
 
-        <div className="sticky bottom-3 z-10">
+        <div className="sticky bottom-3 z-40">
           <Button type="button" className="w-full text-lg" busy={busy} onClick={calculate} data-testid="calculate">
             {busy ? t("planner.calculating") : t("planner.calculate")}
           </Button>

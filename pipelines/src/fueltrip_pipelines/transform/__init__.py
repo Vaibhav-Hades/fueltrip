@@ -19,6 +19,24 @@ class ValidationReport:
     valid: int = 0
     rejected_outside_india: int = 0
     rejected_bad_coordinates: int = 0
+    rejected_non_fuel_business: int = 0
+
+
+# Names that clearly describe a non-fuel business. Used ONLY for sources whose category tagging is known to be
+# noisy (Overture places); OSM amenity=fuel is an explicit tag and is not filtered. A name that also mentions fuel
+# or a fuel brand is kept. This removes false positives; it never adds or renames records.
+NON_FUEL_WORDS = re.compile(r"\b(service|services|servicing|repair|repairs|\w*mechanics?\w*|garage|workshop|"
+                            r"spares?|tyres?|"
+                            r"tires?|wash|showroom|dealer|dealers|insurance|bodyshop|accessories|denting|painting|"
+                            r"car\s*care|auto\s*parts|battery|batteries)\b", re.I)
+FUEL_WORDS = re.compile(r"\b(petrol|fuel|fuels|filling|bunk|pump|diesel|cng|gas\s*station|petroleum|"
+                        r"\u092a\u0947\u091f\u094d\u0930\u094b\u0932)\b", re.I)
+
+
+def looks_non_fuel(name: str | None, brand_code: str | None) -> bool:
+    if not name or brand_code:
+        return False
+    return bool(NON_FUEL_WORDS.search(name)) and not FUEL_WORDS.search(name)
 
 
 def load_brand_aliases() -> list[tuple[str, str, list[str]]]:
@@ -40,7 +58,10 @@ def normalise_brand(raw: str | None, aliases: list[tuple[str, str, list[str]]]) 
 
 
 def validate(records: Iterable[PumpRecord], report: ValidationReport,
-             bbox: tuple[float, float, float, float] = INDIA_BBOX) -> Iterable[PumpRecord]:
+             bbox: tuple[float, float, float, float] = INDIA_BBOX, *, filter_non_fuel: bool = False,
+             aliases: list[tuple[str, str, list[str]]] | None = None) -> Iterable[PumpRecord]:
+    if filter_non_fuel and aliases is None:
+        aliases = load_brand_aliases()
     for r in records:
         report.seen += 1
         if not (math.isfinite(r.lat) and math.isfinite(r.lon)) or not (-90 <= r.lat <= 90 and -180 <= r.lon <= 180):
@@ -51,6 +72,11 @@ def validate(records: Iterable[PumpRecord], report: ValidationReport,
             continue
         r.name = " ".join(r.name.split()) if r.name else None
         r.brand_raw = " ".join(r.brand_raw.split()) if r.brand_raw else None
+        if filter_non_fuel and aliases is not None:
+            brand = normalise_brand(r.brand_raw, aliases) or normalise_brand(r.name, aliases)
+            if looks_non_fuel(r.name, brand):
+                report.rejected_non_fuel_business += 1
+                continue
         report.valid += 1
         yield r
 

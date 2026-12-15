@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://fueltrip:fueltrip@localhost:55432/fueltrip_dev"
 
     # Comma-separated. https://localhost and capacitor://localhost are the Capacitor WebView origins.
-    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000,https://localhost,capacitor://localhost"
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost,https://localhost,capacitor://localhost"
 
     # Providers (adapters). Public demo servers are for development only.
     routing_provider: Literal["valhalla", "osrm", "fixture"] = "valhalla"

@@ -27,15 +27,14 @@ export function TripResults() {
   const { locale } = useLocale();
   const { trip, route, setRoute, setTrip, ready } = useTrip();
   const [estimate, setEstimate] = useState<Estimate | null>(null);
-  const [pumps, setPumps] = useState<PumpsResult | null>(null);
-  const [pumpError, setPumpError] = useState<string | null>(null);
+  const [pumpState, setPumpState] = useState<{ key: string; data: PumpsResult | null; error: string | null } | null>(null);
+  const [retry, setRetry] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [reserve, setReserve] = useState<0 | 10 | 20>(trip?.reservePct ?? 0);
   const [corridor, setCorridor] = useState(1000);
   const [priceChoice, setPriceChoice] = useState<PriceChoice>("auto");
   const [userPrice, setUserPrice] = useState<string | null>(null);
   const [selected, setSelected] = useState<Pump | null>(null);
-  const [loadingPumps, setLoadingPumps] = useState(false);
   const savedRecent = useRef(false);
 
   useEffect(() => {
@@ -96,24 +95,26 @@ export function TripResults() {
     return () => { live = false; };
   }, [trip, route, reserve, priceChoice, userPrice, reroute, errText]);
 
-  // Pumps along route (re-runs when corridor changes)
+  // Pumps along route (re-runs when the route, corridor or retry counter changes). Loading is derived from
+  // whether the stored result belongs to the current request key.
+  const pumpKey = route ? `${route.route_id}:${corridor}:${retry}` : "";
   useEffect(() => {
-    if (!route) return;
+    if (!route || !pumpKey) return;
     let live = true;
-    setLoadingPumps(true);
-    setPumpError(null);
     api.pumps(route.route_id, corridor)
-      .then((p) => live && setPumps(p))
+      .then((p) => live && setPumpState({ key: pumpKey, data: p, error: null }))
       .catch(async (err) => {
         if (err instanceof ApiError && err.code === "route_expired_or_unknown") {
           await reroute().catch(() => null);
           return;
         }
-        if (live) setPumpError(t("pumps.error"));
-      })
-      .finally(() => live && setLoadingPumps(false));
+        if (live) setPumpState((prev) => ({ key: pumpKey, data: prev?.data ?? null, error: t("pumps.error") }));
+      });
     return () => { live = false; };
-  }, [route, corridor, reroute, t]);
+  }, [route, corridor, pumpKey, reroute, t]);
+  const loadingPumps = !pumpState || pumpState.key !== pumpKey;
+  const pumps = pumpState?.data ?? null;
+  const pumpError = !loadingPumps ? pumpState?.error ?? null : null;
 
   if (!ready) return <main className="p-6"><Spinner className="h-6 w-6" /></main>;
   if (!trip || !route) {
@@ -130,7 +131,7 @@ export function TripResults() {
     : t(`vehicle.${trip.vehicle.category}`);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-16 pt-4">
+    <main className="mx-auto max-w-5xl overflow-x-hidden px-4 pb-16 pt-4">
       <div className="mb-4 flex items-center gap-2">
         <Link href="/" className="flex items-center gap-1 rounded-xl px-2 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-100">
           <ArrowLeftIcon /> {t("results.recalculate")}
@@ -164,8 +165,8 @@ export function TripResults() {
 
       {error && <div className="mb-4"><Notice tone="error">{error}</Notice></div>}
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_1.1fr]">
-        <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="min-w-0 space-y-4">
           {estimate ? (
             <>
               <FuelEstimateCard estimate={estimate} reservePct={reserve} onReserve={(v) => { setReserve(v); setTrip({ ...trip, reservePct: v }, route); }} />
@@ -179,7 +180,7 @@ export function TripResults() {
           ) : null}
         </div>
 
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           <Card className="space-y-3">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -193,7 +194,7 @@ export function TripResults() {
             <RouteMap route={route} pumps={pumps?.pumps ?? []} selected={selected} onSelect={setSelected} />
             {selected && <PumpDetails pump={selected} onClose={() => setSelected(null)} />}
             <p className="text-xs text-muted">{t("pumps.distanceNote")}</p>
-            {pumpError && <Notice tone="error" action={<Button variant="secondary" type="button" onClick={() => setCorridor((c) => c)}>{t("errors.retry")}</Button>}>{pumpError}</Notice>}
+            {pumpError && <Notice tone="error" action={<Button variant="secondary" type="button" onClick={() => setRetry((n) => n + 1)}>{t("errors.retry")}</Button>}>{pumpError}</Notice>}
             {pumps && pumps.count === 0 && <Notice tone="info">{t("pumps.noneFound")}</Notice>}
             {pumps && pumps.count > 0 && <PumpList pumps={pumps.pumps} selected={selected} onSelect={setSelected} />}
           </Card>

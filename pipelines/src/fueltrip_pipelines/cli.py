@@ -58,13 +58,13 @@ def cmd_download_osm(a: argparse.Namespace) -> None:
 
 
 def _ingest(records_iter, source_code: str, pipeline: str, scope: str, release: str | None, checksum: str | None,
-            force: bool, bbox=None) -> None:  # type: ignore[no-untyped-def]
+            force: bool, bbox=None, filter_non_fuel: bool = False) -> None:  # type: ignore[no-untyped-def]
     from fueltrip_pipelines.load.pumps import import_pumps
     from fueltrip_pipelines.transform import INDIA_BBOX, ValidationReport, validate
 
     t0 = time.time()
     rep = ValidationReport()
-    records = list(validate(records_iter, rep, bbox or INDIA_BBOX))
+    records = list(validate(records_iter, rep, bbox or INDIA_BBOX, filter_non_fuel=filter_non_fuel))
     with session() as db:
         src = ensure_source(db, source_code)
         res = import_pumps(db, src, records, rep, pipeline=pipeline, scope=scope, release=release, checksum=checksum,
@@ -89,7 +89,8 @@ def cmd_ingest_overture(a: argparse.Namespace) -> None:
 
     release = a.release or latest_release()
     bbox = tuple(float(x) for x in a.bbox.split(",")) if a.bbox else INDIA_BBOX
-    _ingest(read_gas_stations(release, bbox), "overture_places", "overture", a.scope, release, None, a.force, bbox)
+    _ingest(read_gas_stations(release, bbox), "overture_places", "overture", a.scope, release, None, a.force, bbox,
+            filter_non_fuel=True)
 
 
 def cmd_quarantine(a: argparse.Namespace) -> None:
