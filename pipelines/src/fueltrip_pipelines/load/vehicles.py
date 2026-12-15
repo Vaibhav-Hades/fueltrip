@@ -12,10 +12,10 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+from fueltrip_api.models import MileageReference, VehicleBrand, VehicleModel, VehicleVariant
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from fueltrip_api.models import MileageReference, VehicleBrand, VehicleModel, VehicleVariant
 from fueltrip_pipelines.common import ensure_source, read_csv
 
 CATEGORIES = {"motorcycle", "scooter", "car"}
@@ -99,7 +99,8 @@ def load_catalogue(db: Session, d: Path, *, is_test_fixture: bool = False) -> Ca
     models: dict[tuple[str, str], VehicleModel] = {}
     for r in read_csv(d / "models.csv"):
         b = brands[r["brand_slug"]]
-        m = db.scalars(select(VehicleModel).where(VehicleModel.brand_id == b.id, VehicleModel.slug == r["slug"])).first()
+        m = db.scalars(select(VehicleModel).where(VehicleModel.brand_id == b.id,
+                                                  VehicleModel.slug == r["slug"])).first()
         if m is None:
             m = VehicleModel(brand_id=b.id, name=r["name"], slug=r["slug"], category=r["category"],
                              is_test_fixture=is_test_fixture)

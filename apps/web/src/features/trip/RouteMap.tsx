@@ -54,7 +54,7 @@ export default function RouteMap({ route, pumps, selected, onSelect }: {
   useEffect(() => watchPosition(setMe), []);
 
   return (
-    <div className="h-[46vh] min-h-72 overflow-hidden rounded-2xl border border-line sm:h-[420px]" data-testid="route-map">
+    <div className="isolate h-[46vh] min-h-72 overflow-hidden rounded-2xl border border-line sm:h-[420px]" data-testid="route-map">
       <MapContainer center={line[0]} zoom={11} scrollWheelZoom className="h-full w-full" attributionControl>
         <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} maxZoom={19} />
         <FitBounds coords={line} />

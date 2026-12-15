@@ -25,7 +25,7 @@ def read_gas_stations(release: str, bbox: tuple[float, float, float, float] = IN
     sql = f"""
     SELECT id, bbox.ymin AS lat, bbox.xmin AS lon, names.primary AS name, brand.names.primary AS brand,
            confidence, operating_status,
-           list_transform(sources, s -> s.dataset) AS datasets,
+           list_transform(sources, lambda s: s.dataset) AS datasets,
            list_extract(addresses, 1).freeform AS street, list_extract(addresses, 1).locality AS locality,
            list_extract(addresses, 1).region AS region, list_extract(addresses, 1).postcode AS postcode
     FROM read_parquet('s3://overturemaps-us-west-2/release/{release}/theme=places/type=place/*', hive_partitioning=1)

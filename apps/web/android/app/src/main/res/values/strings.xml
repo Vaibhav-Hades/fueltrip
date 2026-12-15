@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FuelTrip</string>
+    <string name="title_activity_main">FuelTrip</string>
+    <string name="package_name">in.fueltrip.app</string>
+    <string name="custom_url_scheme">in.fueltrip.app</string>
+</resources>

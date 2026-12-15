@@ -1,0 +1,40 @@
+# Local development stack (when Docker is available). Not a production deployment (D8 is OPEN).
+#   docker compose -f infra/docker-compose.yml up -d db api
+#   docker compose -f infra/docker-compose.yml --profile geo up -d valhalla
+name: fueltrip
+services:
+  db:
+    image: postgis/postgis:17-3.5   # verify current tag before use
+    environment:
+      POSTGRES_USER: fueltrip
+      POSTGRES_PASSWORD: fueltrip   # local development only
+      POSTGRES_DB: fueltrip_dev
+    ports: ["55432:5432"]
+    volumes: ["./volumes/pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fueltrip -d fueltrip_dev"]
+      interval: 5s
+      retries: 20
+  api:
+    build: { context: .., dockerfile: services/api/Dockerfile }
+    env_file: [../.env]
+    environment:
+      FUELTRIP_DATABASE_URL: postgresql+psycopg://fueltrip:fueltrip@db:5432/fueltrip_dev
+      FUELTRIP_VALHALLA_URL: http://valhalla:8002
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+  pipelines:
+    profiles: ["pipelines"]
+    build: { context: .., dockerfile: pipelines/Dockerfile }
+    env_file: [../.env]
+    environment:
+      FUELTRIP_DATABASE_URL: postgresql+psycopg://fueltrip:fueltrip@db:5432/fueltrip_dev
+    volumes: ["./volumes/osm:/repo/infra/volumes/osm"]
+    depends_on: { db: { condition: service_healthy } }
+  valhalla:
+    profiles: ["geo"]
+    image: ghcr.io/valhalla/valhalla-scripted:latest   # verify image/tag; builds tiles from tile_urls
+    environment:
+      tile_urls: https://download.geofabrik.de/asia/india/southern-zone-latest.osm.pbf
+    ports: ["8002:8002"]
+    volumes: ["./volumes/valhalla-docker:/custom_files"]

@@ -1,7 +1,6 @@
 from decimal import Decimal
 
 import pytest
-
 from fueltrip_api.services import fuel
 
 

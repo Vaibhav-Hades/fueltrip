@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pytest
-
 from fueltrip_pipelines.common import PumpRecord
 from fueltrip_pipelines.load.vehicles import validate_dir, validate_mileage_row
 from fueltrip_pipelines.transform import (

@@ -9,11 +9,10 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session
-
 from fueltrip_api.models import DataImportRun, DataSource, FuelPrice, PriceAlert
 from fueltrip_api.providers.prices import FuelPriceSource, PriceRecord
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 ALERT_THRESHOLD_INR = Decimal("5.00")
 

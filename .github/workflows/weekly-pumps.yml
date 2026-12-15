@@ -1,0 +1,19 @@
+name: Weekly fuel pump import (manual review on anomalies)
+on:
+  workflow_dispatch:
+  schedule: [{ cron: "30 21 * * 0" }]   # Mon 03:00 IST
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    # Needs a reachable database (D8 OPEN). Until hosting is decided this runs only with DATABASE_URL set.
+    if: ${{ vars.FUELTRIP_PIPELINES_ENABLED == 'true' }}
+    env:
+      FUELTRIP_DATABASE_URL: ${{ secrets.FUELTRIP_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --all-packages
+      - run: uv run fueltrip-pipelines download-osm --region india
+      - run: uv run fueltrip-pipelines ingest-osm --pbf infra/volumes/osm/india-latest.osm.pbf --scope india
+      - run: uv run fueltrip-pipelines ingest-overture --scope india
+      - run: uv run fueltrip-pipelines report

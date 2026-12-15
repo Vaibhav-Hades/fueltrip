@@ -6,9 +6,9 @@ import json
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
+from fueltrip_api.providers.prices import PriceRecord, normalise_region
 from sqlalchemy.orm import Session
 
-from fueltrip_api.providers.prices import PriceRecord, normalise_region
 from fueltrip_pipelines.common import FIXTURE_DIR, PumpRecord, assert_fixture_target_allowed, ensure_source
 from fueltrip_pipelines.load.prices import ingest as ingest_prices
 from fueltrip_pipelines.load.pumps import import_pumps

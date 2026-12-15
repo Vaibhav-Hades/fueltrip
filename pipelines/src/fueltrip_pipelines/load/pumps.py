@@ -12,9 +12,6 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
 
-from sqlalchemy import func, select, text, update
-from sqlalchemy.orm import Session
-
 from fueltrip_api.models import (
     DataImportRun,
     DataQuarantine,
@@ -25,8 +22,17 @@ from fueltrip_api.models import (
     FuelPumpStaging,
     StationHistory,
 )
+from sqlalchemy import func, select, text, update
+from sqlalchemy.orm import Session
+
 from fueltrip_pipelines.common import PumpRecord
-from fueltrip_pipelines.transform import DEDUPE_RADIUS_M, ValidationReport, dedupe, load_brand_aliases, normalise_brand
+from fueltrip_pipelines.transform import (
+    DEDUPE_RADIUS_M,
+    ValidationReport,
+    dedupe,
+    load_brand_aliases,
+    normalise_brand,
+)
 
 QUARANTINE_THRESHOLD_PCT = Decimal("15")
 TRACKED_FIELDS = ("name", "brand_raw", "address", "source_operating_status")

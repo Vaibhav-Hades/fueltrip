@@ -6,7 +6,6 @@ from decimal import Decimal
 from types import SimpleNamespace
 
 import pytest
-
 from fueltrip_api.core.logging import PrivacyFilter, scrub
 from fueltrip_api.providers.prices import normalise_region
 from fueltrip_api.providers.routing import decode_polyline

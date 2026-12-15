@@ -6,10 +6,9 @@ from datetime import UTC, datetime
 from decimal import Decimal
 
 import pytest
+from fueltrip_api.models import DataImportRun, DataQuarantine, FuelPrice, FuelPump, FuelPumpSourceLink
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
-
-from fueltrip_api.models import DataImportRun, DataQuarantine, FuelPrice, FuelPump, FuelPumpSourceLink
 
 
 def test_price_values_cannot_be_updated(db):
@@ -43,7 +42,8 @@ def test_mileage_rejects_invalid_category(db):
     with pytest.raises(IntegrityError):
         db.execute(text("""INSERT INTO mileage_references (id, variant_id, kmpl, category, source_url,
             source_organization, source_type, review_status, is_test_fixture, created_at)
-            VALUES (gen_random_uuid(), :v, 40, 'guess', 'https://x.invalid/abc', 'X', 'test', 'pending', true, now())"""),
+            VALUES (gen_random_uuid(), :v, 40, 'guess', 'https://x.invalid/abc', 'X', 'test', 'pending',
+            true, now())"""),
                    {"v": vid})
 
 
@@ -110,10 +110,10 @@ def test_cross_source_duplicate_is_linked_not_duplicated(db):
 
 
 def test_price_alert_resolution_writes_new_row(db):
+    from fueltrip_api.models import PriceAlert
     from fueltrip_api.providers.prices import PriceRecord
     from fueltrip_pipelines.common import ensure_source
     from fueltrip_pipelines.load.prices import ingest, resolve_alert
-    from fueltrip_api.models import PriceAlert
 
     src = ensure_source(db, "test_fixture_prices")
     today = datetime.now(UTC).date()

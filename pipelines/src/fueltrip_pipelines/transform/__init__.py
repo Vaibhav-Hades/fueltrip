@@ -68,8 +68,10 @@ def brands_compatible(a: str | None, b: str | None) -> bool:
     return a is None or b is None or a == b
 
 
-def dedupe(records: list[PumpRecord], radius_m: float = DEDUPE_RADIUS_M) -> tuple[list[PumpRecord],
-                                                                                   list[tuple[PumpRecord, PumpRecord, float]]]:
+Duplicate = tuple[PumpRecord, PumpRecord, float]
+
+
+def dedupe(records: list[PumpRecord], radius_m: float = DEDUPE_RADIUS_M) -> tuple[list[PumpRecord], list[Duplicate]]:
     """Within one source batch: keep the first of near-identical listings. Returns (kept, duplicates)."""
     cell = radius_m / 111_000.0
     grid: dict[tuple[int, int], list[PumpRecord]] = {}

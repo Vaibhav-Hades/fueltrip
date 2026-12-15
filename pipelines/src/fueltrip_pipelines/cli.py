@@ -23,10 +23,17 @@ from decimal import Decimal
 from pathlib import Path
 
 import httpx
+from fueltrip_api.models import (
+    DataImportRun,
+    DataQuarantine,
+    FuelPump,
+    MileageReference,
+    PriceAlert,
+    VehicleModel,
+)
+from fueltrip_api.providers.prices import NoVerifiedPriceSource
 from sqlalchemy import func, select
 
-from fueltrip_api.models import DataImportRun, DataQuarantine, FuelPump, MileageReference, PriceAlert, VehicleModel
-from fueltrip_api.providers.prices import NoVerifiedPriceSource
 from fueltrip_pipelines.common import DATA_DIR, REPO_ROOT, ensure_source, session, sha256_file
 
 
@@ -40,12 +47,13 @@ def cmd_download_osm(a: argparse.Namespace) -> None:
     out = REPO_ROOT / "infra" / "volumes" / "osm" / f"{a.region}-latest.osm.pbf"
     out.parent.mkdir(parents=True, exist_ok=True)
     headers = {"User-Agent": "FuelTrip-pipelines/0.1"}
-    with httpx.stream("GET", url, headers=headers, follow_redirects=True, timeout=None) as r:
+    with httpx.stream("GET", url, headers=headers, follow_redirects=True,
+                      timeout=httpx.Timeout(60.0, read=600.0)) as r:
         r.raise_for_status()
         with out.open("wb") as f:
             for chunk in r.iter_bytes(1 << 20):
                 f.write(chunk)
-    md5 = httpx.get(url + ".md5", headers=headers, follow_redirects=True).text.split()[0]
+    md5 = httpx.get(url + ".md5", headers=headers, follow_redirects=True, timeout=60).text.split()[0]
     _print({"file": str(out), "bytes": out.stat().st_size, "md5_published": md5})
 
 

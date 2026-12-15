@@ -1,0 +1,13 @@
+id,name,start_lat,start_lon,dest_lat,dest_lon,kind,two_wheeler_restriction_note
+r01,Hyderabad Charminar to HITEC City,17.3616,78.4747,17.4435,78.3772,city,
+r02,Hyderabad to Warangal,17.3850,78.4867,17.9689,79.5941,highway,
+r03,Hyderabad to Vijayawada,17.3850,78.4867,16.5062,80.6480,highway,
+r04,Gachibowli to Hyderabad airport,17.4401,78.3489,17.2403,78.4294,expressway,Outer Ring Road: two-wheelers reported prohibited (verify with official notice)
+r05,Bengaluru to Mysuru,12.9716,77.5946,12.2958,76.6394,expressway,Bengaluru-Mysuru Expressway main carriageway: two-wheelers reported prohibited (verify)
+r06,Bengaluru to Chennai,12.9716,77.5946,13.0827,80.2707,highway,
+r07,Chennai to Puducherry,13.0827,80.2707,11.9416,79.8083,coastal,
+r08,Kochi to Munnar,9.9312,76.2673,10.0889,77.0595,ghat,
+r09,Coimbatore to Ooty,11.0168,76.9558,11.4102,76.6950,ghat,
+r10,Visakhapatnam to Araku Valley,17.6868,83.2185,18.3273,82.8775,ghat,
+r11,Mangaluru to Udupi,12.9141,74.8560,13.3409,74.7421,highway,
+r12,Thiruvananthapuram to Kanyakumari,8.5241,76.9366,8.0883,77.5385,highway,

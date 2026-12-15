@@ -64,7 +64,6 @@ def database() -> str:
 @pytest.fixture()
 def client(database: str):
     from fastapi.testclient import TestClient
-
     from fueltrip_api.main import create_app
 
     with TestClient(create_app()) as c:

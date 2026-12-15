@@ -3,10 +3,9 @@ from __future__ import annotations
 import os
 
 from alembic import context
-from sqlalchemy import create_engine
-
 from fueltrip_api.core.config import get_settings
 from fueltrip_api.models import Base
+from sqlalchemy import create_engine
 
 target_metadata = Base.metadata
 

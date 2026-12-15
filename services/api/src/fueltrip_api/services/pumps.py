@@ -69,7 +69,8 @@ class NearRoutePump:
     distance_along_route_m: float
 
 
-def near_route(db: Session, route: Route, corridor_m: int, allow_fixtures: bool, limit: int = 500) -> list[NearRoutePump]:
+def near_route(db: Session, route: Route, corridor_m: int, allow_fixtures: bool,
+               limit: int = 500) -> list[NearRoutePump]:
     geojson = json.dumps({"type": "LineString", "coordinates": route.coordinates})
     rows = db.execute(NEAR_ROUTE_SQL, {"geojson": geojson, "corridor_m": corridor_m,
                                        "allow_fixtures": allow_fixtures, "limit": limit}).mappings()
