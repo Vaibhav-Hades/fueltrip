@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* FuelTrip design tokens: deep highway navy, saffron accent, calm surfaces. */
+@theme {
+  --color-ink: #0b1220;
+  --color-muted: #5b6678;
+  --color-line: #e3e8f0;
+  --color-surface: #f4f6fa;
+  --color-card: #ffffff;
+  --color-navy-950: #071226;
+  --color-navy-900: #0a1a33;
+  --color-navy-800: #102849;
+  --color-navy-700: #14386b;
+  --color-navy-500: #2f5c9a;
+  --color-navy-100: #e6eef9;
+  --color-saffron-600: #e8650a;
+  --color-saffron-500: #ff7a1a;
+  --color-saffron-400: #ffa043;
+  --color-saffron-100: #fff1e5;
+  --color-ok-600: #0f8a4f;
+  --color-ok-100: #e5f6ee;
+  --color-warn-700: #9a5b00;
+  --color-warn-100: #fff6dd;
+  --color-danger-700: #b42318;
+  --color-danger-100: #fde9e7;
+  --font-sans: var(--font-noto), var(--font-noto-deva), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-xl2: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(11 18 32 / 0.06), 0 8px 24px rgb(11 18 32 / 0.06);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-surface);
+}
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid var(--color-saffron-400);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-in {
+    animation: rise 0.28s ease-out both;
+  }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Leaflet tweaks */
+.leaflet-container { font: inherit; border-radius: 1rem; }
+.ft-pin { background: none; border: none; }
+.ft-you { width: 18px; height: 18px; border-radius: 9999px; background: #2563eb; border: 3px solid #fff;
+  box-shadow: 0 0 0 0 rgb(37 99 235 / 0.5); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 14px rgb(37 99 235 / 0); } 100% { box-shadow: 0 0 0 0 rgb(37 99 235 / 0); } }
+@media (prefers-reduced-motion: reduce) { .ft-you { animation: none; } }

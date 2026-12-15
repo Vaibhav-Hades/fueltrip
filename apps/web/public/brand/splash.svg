@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2732 2732">
+  <rect width="2732" height="2732" fill="#0A1A33"/>
+  <g transform="translate(1110 1010) scale(1)">
+    <path d="M96 420 C 170 330, 230 360, 268 288 S 372 196, 420 120" fill="none" stroke="#2F5C9A" stroke-width="58" stroke-linecap="round"/>
+    <path d="M96 420 C 170 330, 230 360, 268 288 S 372 196, 420 120" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="26 26"/>
+    <path d="M256 70 C 256 70, 176 166, 176 222 a80 80 0 0 0 160 0 C 336 166, 256 70, 256 70 Z" fill="#FF7A1A" stroke="#0A1A33" stroke-width="10"/>
+    <circle cx="256" cy="226" r="30" fill="#0A1A33"/>
+  </g>
+  <text x="1366" y="1720" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="700" fill="#FFFFFF">FuelTrip</text>
+</svg>

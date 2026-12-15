@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="FuelTrip">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14386B"/>
+      <stop offset="1" stop-color="#0A1A33"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB547"/>
+      <stop offset="1" stop-color="#FF6A13"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <!-- road -->
+  <path d="M96 420 C 170 330, 230 360, 268 288 S 372 196, 420 120" fill="none" stroke="#2F5C9A" stroke-width="58" stroke-linecap="round"/>
+  <path d="M96 420 C 170 330, 230 360, 268 288 S 372 196, 420 120" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="26 26"/>
+  <!-- fuel drop pin -->
+  <path d="M256 70 C 256 70, 176 166, 176 222 a80 80 0 0 0 160 0 C 336 166, 256 70, 256 70 Z" fill="url(#drop)" stroke="#0A1A33" stroke-width="10"/>
+  <circle cx="256" cy="226" r="30" fill="#0A1A33"/>
+</svg>

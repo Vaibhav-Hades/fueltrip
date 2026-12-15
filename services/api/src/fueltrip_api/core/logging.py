@@ -23,12 +23,14 @@ def scrub(message: str) -> str:
 
 class PrivacyFilter(logging.Filter):
     def filter(self, record: logging.LogRecord) -> bool:
-        try:
-            msg = record.getMessage()
-        except Exception:  # noqa: BLE001
-            return True
-        record.msg = scrub(msg)
-        record.args = ()
+        # Scrub the template and each argument in place; formatters such as uvicorn's access log expect the
+        # original args tuple shape, so it must be preserved.
+        if isinstance(record.msg, str):
+            record.msg = scrub(record.msg)
+        if isinstance(record.args, tuple):
+            record.args = tuple(scrub(a) if isinstance(a, str) else a for a in record.args)
+        elif isinstance(record.args, dict):
+            record.args = {k: scrub(v) if isinstance(v, str) else v for k, v in record.args.items()}
         return True
 
 

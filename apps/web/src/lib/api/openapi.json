@@ -1,0 +1,2102 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "FuelTrip API",
+  "description": "Fuel trip planning for India. No accounts and no trip history. Distances come from a road network; pump distances from the route are straight-line; prices are never invented.",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/v1/health": {
+   "get": {
+    "tags": [
+     "meta"
+    ],
+    "summary": "Health",
+    "operationId": "health_api_v1_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/meta/data-sources": {
+   "get": {
+    "tags": [
+     "meta"
+    ],
+    "summary": "Data Sources",
+    "operationId": "data_sources_api_v1_meta_data_sources_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/DataSourceOut"
+         },
+         "type": "array",
+         "title": "Response Data Sources Api V1 Meta Data Sources Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/vehicles/brands": {
+   "get": {
+    "tags": [
+     "vehicles"
+    ],
+    "summary": "List Brands",
+    "operationId": "list_brands_api_v1_vehicles_brands_get",
+    "parameters": [
+     {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^(motorcycle|scooter|car)$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/BrandOut"
+         },
+         "title": "Response List Brands Api V1 Vehicles Brands Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/vehicles/models": {
+   "get": {
+    "tags": [
+     "vehicles"
+    ],
+    "summary": "List Models",
+    "operationId": "list_models_api_v1_vehicles_models_get",
+    "parameters": [
+     {
+      "name": "brand_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Brand Id"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^(motorcycle|scooter|car)$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 60
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ModelOut"
+         },
+         "title": "Response List Models Api V1 Vehicles Models Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/vehicles/variants": {
+   "get": {
+    "tags": [
+     "vehicles"
+    ],
+    "summary": "List Variants",
+    "operationId": "list_variants_api_v1_vehicles_variants_get",
+    "parameters": [
+     {
+      "name": "model_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Model Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/VariantOut"
+         },
+         "title": "Response List Variants Api V1 Vehicles Variants Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/vehicles/{variant_id}/mileage": {
+   "get": {
+    "tags": [
+     "vehicles"
+    ],
+    "summary": "Variant Mileage",
+    "operationId": "variant_mileage_api_v1_vehicles__variant_id__mileage_get",
+    "parameters": [
+     {
+      "name": "variant_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Variant Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VariantMileageOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/locations/search": {
+   "get": {
+    "tags": [
+     "locations"
+    ],
+    "summary": "Search Locations",
+    "operationId": "search_locations_api_v1_locations_search_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 120,
+       "title": "Q"
+      }
+     },
+     {
+      "name": "lat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number",
+         "maximum": 37.2,
+         "minimum": 6
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Lat"
+      }
+     },
+     {
+      "name": "lon",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number",
+         "maximum": 97.5,
+         "minimum": 68
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Lon"
+      }
+     },
+     {
+      "name": "lang",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[a-z]{2}$",
+       "default": "en",
+       "title": "Lang"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 10,
+       "minimum": 1,
+       "default": 6,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PlacesOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/locations/reverse": {
+   "get": {
+    "tags": [
+     "locations"
+    ],
+    "summary": "Reverse Location",
+    "operationId": "reverse_location_api_v1_locations_reverse_get",
+    "parameters": [
+     {
+      "name": "lat",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "maximum": 37.2,
+       "minimum": 6,
+       "title": "Lat"
+      }
+     },
+     {
+      "name": "lon",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "maximum": 97.5,
+       "minimum": 68,
+       "title": "Lon"
+      }
+     },
+     {
+      "name": "lang",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[a-z]{2}$",
+       "default": "en",
+       "title": "Lang"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "$ref": "#/components/schemas/PlaceOut"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Response Reverse Location Api V1 Locations Reverse Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/trips/route": {
+   "post": {
+    "tags": [
+     "trips"
+    ],
+    "summary": "Plan Route",
+    "operationId": "plan_route_api_v1_trips_route_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RouteIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RouteOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fuel/prices": {
+   "get": {
+    "tags": [
+     "fuel"
+    ],
+    "summary": "Fuel Prices",
+    "operationId": "fuel_prices_api_v1_fuel_prices_get",
+    "parameters": [
+     {
+      "name": "region",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 80,
+       "title": "Region"
+      }
+     },
+     {
+      "name": "fuel_type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^petrol$",
+       "default": "petrol",
+       "title": "Fuel Type"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RegionalPriceOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fuel/estimate": {
+   "post": {
+    "tags": [
+     "fuel"
+    ],
+    "summary": "Fuel Estimate",
+    "operationId": "fuel_estimate_api_v1_fuel_estimate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EstimateIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EstimateOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/pumps/near-route": {
+   "get": {
+    "tags": [
+     "pumps"
+    ],
+    "summary": "Pumps Near Route",
+    "operationId": "pumps_near_route_api_v1_pumps_near_route_get",
+    "parameters": [
+     {
+      "name": "route_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 8,
+       "maxLength": 64,
+       "title": "Route Id"
+      }
+     },
+     {
+      "name": "corridor_m",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Corridor M"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PumpsOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "BrandOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "slug": {
+      "type": "string",
+      "title": "Slug"
+     },
+     "model_count": {
+      "type": "integer",
+      "title": "Model Count"
+     },
+     "is_test_fixture": {
+      "type": "boolean",
+      "title": "Is Test Fixture"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "slug",
+     "model_count",
+     "is_test_fixture"
+    ],
+    "title": "BrandOut"
+   },
+   "CostOut": {
+    "properties": {
+     "price_per_litre": {
+      "type": "string",
+      "title": "Price Per Litre"
+     },
+     "base_cost": {
+      "type": "string",
+      "title": "Base Cost"
+     },
+     "reserve_cost": {
+      "type": "string",
+      "title": "Reserve Cost"
+     },
+     "planning_cost": {
+      "type": "string",
+      "title": "Planning Cost"
+     }
+    },
+    "type": "object",
+    "required": [
+     "price_per_litre",
+     "base_cost",
+     "reserve_cost",
+     "planning_cost"
+    ],
+    "title": "CostOut"
+   },
+   "DataSourceOut": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "licence": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Licence"
+     },
+     "licence_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Licence Url"
+     },
+     "attribution": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Attribution"
+     },
+     "homepage_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Homepage Url"
+     },
+     "is_test_fixture": {
+      "type": "boolean",
+      "title": "Is Test Fixture"
+     },
+     "last_import_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Import At"
+     },
+     "last_import_release": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Import Release"
+     },
+     "records": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Records"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "name",
+     "kind",
+     "licence",
+     "licence_url",
+     "attribution",
+     "homepage_url",
+     "is_test_fixture"
+    ],
+    "title": "DataSourceOut"
+   },
+   "EstimateIn": {
+    "properties": {
+     "route_id": {
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 8,
+      "title": "Route Id"
+     },
+     "variant_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Variant Id"
+     },
+     "user_mileage_kmpl": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMaximum": 200.0,
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "User Mileage Kmpl"
+     },
+     "vehicle_age_years": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 60.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vehicle Age Years"
+     },
+     "reserve_pct": {
+      "type": "integer",
+      "enum": [
+       0,
+       10,
+       20
+      ],
+      "title": "Reserve Pct",
+      "default": 0
+     },
+     "region": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 80
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Region"
+     },
+     "price_choice": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "last_known",
+       "user"
+      ],
+      "title": "Price Choice",
+      "default": "auto"
+     },
+     "user_price_inr": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMaximum": 1000.0,
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "User Price Inr"
+     }
+    },
+    "type": "object",
+    "required": [
+     "route_id"
+    ],
+    "title": "EstimateIn"
+   },
+   "EstimateOut": {
+    "properties": {
+     "route_id": {
+      "type": "string",
+      "title": "Route Id"
+     },
+     "vehicle_category": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "motorcycle",
+         "scooter",
+         "car"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vehicle Category"
+     },
+     "mileage": {
+      "$ref": "#/components/schemas/MileageOut"
+     },
+     "quantities": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/QuantitiesOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "price": {
+      "$ref": "#/components/schemas/PriceOut"
+     },
+     "cost": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CostOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "vehicle_age_years": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Vehicle Age Years"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "route_id",
+     "vehicle_category",
+     "mileage",
+     "quantities",
+     "price",
+     "cost",
+     "vehicle_age_years",
+     "notes"
+    ],
+    "title": "EstimateOut"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "HealthOut": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "degraded"
+      ],
+      "title": "Status"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "environment": {
+      "type": "string",
+      "title": "Environment"
+     },
+     "database": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "unavailable"
+      ],
+      "title": "Database"
+     },
+     "routing_provider": {
+      "type": "string",
+      "title": "Routing Provider"
+     },
+     "geocoding_provider": {
+      "type": "string",
+      "title": "Geocoding Provider"
+     },
+     "test_fixtures_enabled": {
+      "type": "boolean",
+      "title": "Test Fixtures Enabled"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "version",
+     "environment",
+     "database",
+     "routing_provider",
+     "geocoding_provider",
+     "test_fixtures_enabled"
+    ],
+    "title": "HealthOut"
+   },
+   "MileageOut": {
+    "properties": {
+     "basis": {
+      "type": "string",
+      "enum": [
+       "user_entered",
+       "official_claimed",
+       "unavailable"
+      ],
+      "title": "Basis"
+     },
+     "kmpl": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kmpl"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MileageRefOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "comparisons": {
+      "items": {
+       "$ref": "#/components/schemas/MileageRefOut"
+      },
+      "type": "array",
+      "title": "Comparisons"
+     }
+    },
+    "type": "object",
+    "required": [
+     "basis",
+     "kmpl",
+     "reference",
+     "comparisons"
+    ],
+    "title": "MileageOut"
+   },
+   "MileageRefOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "kmpl": {
+      "type": "string",
+      "title": "Kmpl"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "official_claimed",
+       "independent_test",
+       "user_reported"
+      ],
+      "title": "Category"
+     },
+     "source_url": {
+      "type": "string",
+      "title": "Source Url"
+     },
+     "source_organization": {
+      "type": "string",
+      "title": "Source Organization"
+     },
+     "source_type": {
+      "type": "string",
+      "title": "Source Type"
+     },
+     "test_methodology": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Test Methodology"
+     },
+     "verified_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verified On"
+     },
+     "reviewer": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reviewer"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "is_test_fixture": {
+      "type": "boolean",
+      "title": "Is Test Fixture"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kmpl",
+     "category",
+     "source_url",
+     "source_organization",
+     "source_type",
+     "test_methodology",
+     "verified_on",
+     "reviewer",
+     "notes",
+     "is_test_fixture"
+    ],
+    "title": "MileageRefOut"
+   },
+   "ModelOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "brand_id": {
+      "type": "string",
+      "title": "Brand Id"
+     },
+     "brand_name": {
+      "type": "string",
+      "title": "Brand Name"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "motorcycle",
+       "scooter",
+       "car"
+      ],
+      "title": "Category"
+     },
+     "variant_count": {
+      "type": "integer",
+      "title": "Variant Count"
+     },
+     "is_test_fixture": {
+      "type": "boolean",
+      "title": "Is Test Fixture"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "brand_id",
+     "brand_name",
+     "name",
+     "category",
+     "variant_count",
+     "is_test_fixture"
+    ],
+    "title": "ModelOut"
+   },
+   "PlaceOut": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "lat": {
+      "type": "number",
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "title": "Lon"
+     },
+     "kind": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kind"
+     },
+     "state": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "State"
+     },
+     "district": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "District"
+     },
+     "provider": {
+      "type": "string",
+      "title": "Provider"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "label",
+     "lat",
+     "lon",
+     "kind",
+     "state",
+     "district",
+     "provider"
+    ],
+    "title": "PlaceOut"
+   },
+   "PlacesOut": {
+    "properties": {
+     "results": {
+      "items": {
+       "$ref": "#/components/schemas/PlaceOut"
+      },
+      "type": "array",
+      "title": "Results"
+     },
+     "provider": {
+      "type": "string",
+      "title": "Provider"
+     },
+     "attribution": {
+      "type": "string",
+      "title": "Attribution"
+     }
+    },
+    "type": "object",
+    "required": [
+     "results",
+     "provider",
+     "attribution"
+    ],
+    "title": "PlacesOut"
+   },
+   "Point": {
+    "properties": {
+     "lat": {
+      "type": "number",
+      "maximum": 37.2,
+      "minimum": 6.0,
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "maximum": 97.5,
+      "minimum": 68.0,
+      "title": "Lon"
+     }
+    },
+    "type": "object",
+    "required": [
+     "lat",
+     "lon"
+    ],
+    "title": "Point"
+   },
+   "PriceOut": {
+    "properties": {
+     "state": {
+      "type": "string",
+      "enum": [
+       "verified",
+       "under_review",
+       "user_entered",
+       "last_known_by_choice",
+       "unavailable"
+      ],
+      "title": "State"
+     },
+     "price_inr": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price Inr"
+     },
+     "displayed_previous_price_inr": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Displayed Previous Price Inr"
+     },
+     "effective_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Effective Date"
+     },
+     "source_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Name"
+     },
+     "source_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Url"
+     },
+     "is_today": {
+      "type": "boolean",
+      "title": "Is Today"
+     },
+     "last_known_available": {
+      "type": "boolean",
+      "title": "Last Known Available"
+     },
+     "is_test_fixture": {
+      "type": "boolean",
+      "title": "Is Test Fixture"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "state",
+     "price_inr",
+     "effective_date",
+     "source_name",
+     "source_url",
+     "is_today",
+     "last_known_available",
+     "is_test_fixture",
+     "warnings"
+    ],
+    "title": "PriceOut"
+   },
+   "PumpOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "brand": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Brand"
+     },
+     "brand_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Brand Code"
+     },
+     "lat": {
+      "type": "number",
+      "title": "Lat"
+     },
+     "lon": {
+      "type": "number",
+      "title": "Lon"
+     },
+     "address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "distance_from_route_m": {
+      "type": "number",
+      "title": "Distance From Route M"
+     },
+     "distance_along_route_m": {
+      "type": "number",
+      "title": "Distance Along Route M"
+     },
+     "verification_status": {
+      "type": "string",
+      "title": "Verification Status"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "source_code": {
+      "type": "string",
+      "title": "Source Code"
+     },
+     "source_licence": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Licence"
+     },
+     "source_record_id": {
+      "type": "string",
+      "title": "Source Record Id"
+     },
+     "last_updated": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Updated"
+     },
+     "last_verified_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Verified At"
+     },
+     "is_test_fixture": {
+      "type": "boolean",
+      "title": "Is Test Fixture"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "brand",
+     "brand_code",
+     "lat",
+     "lon",
+     "address",
+     "distance_from_route_m",
+     "distance_along_route_m",
+     "verification_status",
+     "source",
+     "source_code",
+     "source_licence",
+     "source_record_id",
+     "last_updated",
+     "last_verified_at",
+     "is_test_fixture"
+    ],
+    "title": "PumpOut"
+   },
+   "PumpsOut": {
+    "properties": {
+     "route_id": {
+      "type": "string",
+      "title": "Route Id"
+     },
+     "corridor_m": {
+      "type": "integer",
+      "title": "Corridor M"
+     },
+     "allowed_corridors_m": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Allowed Corridors M"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     },
+     "pumps": {
+      "items": {
+       "$ref": "#/components/schemas/PumpOut"
+      },
+      "type": "array",
+      "title": "Pumps"
+     },
+     "distance_kind": {
+      "type": "string",
+      "const": "geographical_distance_from_route",
+      "title": "Distance Kind",
+      "default": "geographical_distance_from_route"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "route_id",
+     "corridor_m",
+     "allowed_corridors_m",
+     "count",
+     "pumps",
+     "notes"
+    ],
+    "title": "PumpsOut"
+   },
+   "QuantitiesOut": {
+    "properties": {
+     "distance_km": {
+      "type": "string",
+      "title": "Distance Km"
+     },
+     "base_litres": {
+      "type": "string",
+      "title": "Base Litres"
+     },
+     "reserve_pct": {
+      "type": "integer",
+      "title": "Reserve Pct"
+     },
+     "reserve_litres": {
+      "type": "string",
+      "title": "Reserve Litres"
+     },
+     "planning_litres": {
+      "type": "string",
+      "title": "Planning Litres"
+     }
+    },
+    "type": "object",
+    "required": [
+     "distance_km",
+     "base_litres",
+     "reserve_pct",
+     "reserve_litres",
+     "planning_litres"
+    ],
+    "title": "QuantitiesOut"
+   },
+   "RegionalPriceOut": {
+    "properties": {
+     "region": {
+      "type": "string",
+      "title": "Region"
+     },
+     "fuel_type": {
+      "type": "string",
+      "title": "Fuel Type"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "verified",
+       "under_review",
+       "unavailable"
+      ],
+      "title": "State"
+     },
+     "price_inr": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price Inr"
+     },
+     "effective_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Effective Date"
+     },
+     "source_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Name"
+     },
+     "source_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Url"
+     },
+     "is_today": {
+      "type": "boolean",
+      "title": "Is Today"
+     },
+     "last_known_available": {
+      "type": "boolean",
+      "title": "Last Known Available"
+     },
+     "is_test_fixture": {
+      "type": "boolean",
+      "title": "Is Test Fixture"
+     },
+     "verified_source_configured": {
+      "type": "boolean",
+      "title": "Verified Source Configured"
+     }
+    },
+    "type": "object",
+    "required": [
+     "region",
+     "fuel_type",
+     "state",
+     "price_inr",
+     "effective_date",
+     "source_name",
+     "source_url",
+     "is_today",
+     "last_known_available",
+     "is_test_fixture",
+     "verified_source_configured"
+    ],
+    "title": "RegionalPriceOut"
+   },
+   "RouteIn": {
+    "properties": {
+     "start": {
+      "$ref": "#/components/schemas/Point"
+     },
+     "destination": {
+      "$ref": "#/components/schemas/Point"
+     },
+     "vehicle_category": {
+      "type": "string",
+      "enum": [
+       "motorcycle",
+       "scooter",
+       "car"
+      ],
+      "title": "Vehicle Category"
+     }
+    },
+    "type": "object",
+    "required": [
+     "start",
+     "destination",
+     "vehicle_category"
+    ],
+    "title": "RouteIn"
+   },
+   "RouteOut": {
+    "properties": {
+     "route_id": {
+      "type": "string",
+      "title": "Route Id"
+     },
+     "distance_m": {
+      "type": "number",
+      "title": "Distance M"
+     },
+     "duration_s": {
+      "type": "number",
+      "title": "Duration S"
+     },
+     "geometry": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Geometry"
+     },
+     "start": {
+      "$ref": "#/components/schemas/Point"
+     },
+     "destination": {
+      "$ref": "#/components/schemas/Point"
+     },
+     "provider": {
+      "type": "string",
+      "title": "Provider"
+     },
+     "profile": {
+      "type": "string",
+      "title": "Profile"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings"
+     },
+     "is_test_fixture": {
+      "type": "boolean",
+      "title": "Is Test Fixture"
+     },
+     "expires_in_s": {
+      "type": "integer",
+      "title": "Expires In S"
+     }
+    },
+    "type": "object",
+    "required": [
+     "route_id",
+     "distance_m",
+     "duration_s",
+     "geometry",
+     "start",
+     "destination",
+     "provider",
+     "profile",
+     "warnings",
+     "is_test_fixture",
+     "expires_in_s"
+    ],
+    "title": "RouteOut"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "VariantMileageOut": {
+    "properties": {
+     "variant_id": {
+      "type": "string",
+      "title": "Variant Id"
+     },
+     "official_claimed": {
+      "items": {
+       "$ref": "#/components/schemas/MileageRefOut"
+      },
+      "type": "array",
+      "title": "Official Claimed"
+     },
+     "independent_test": {
+      "items": {
+       "$ref": "#/components/schemas/MileageRefOut"
+      },
+      "type": "array",
+      "title": "Independent Test"
+     },
+     "user_reported": {
+      "items": {
+       "$ref": "#/components/schemas/MileageRefOut"
+      },
+      "type": "array",
+      "title": "User Reported"
+     }
+    },
+    "type": "object",
+    "required": [
+     "variant_id",
+     "official_claimed",
+     "independent_test",
+     "user_reported"
+    ],
+    "title": "VariantMileageOut"
+   },
+   "VariantOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "model_id": {
+      "type": "string",
+      "title": "Model Id"
+     },
+     "model_name": {
+      "type": "string",
+      "title": "Model Name"
+     },
+     "brand_name": {
+      "type": "string",
+      "title": "Brand Name"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "motorcycle",
+       "scooter",
+       "car"
+      ],
+      "title": "Category"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "engine_cc": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Engine Cc"
+     },
+     "fuel_type": {
+      "type": "string",
+      "title": "Fuel Type"
+     },
+     "transmission": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Transmission"
+     },
+     "model_year_from": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Year From"
+     },
+     "model_year_to": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Year To"
+     },
+     "model_year_verified": {
+      "type": "boolean",
+      "title": "Model Year Verified"
+     },
+     "has_approved_official_mileage": {
+      "type": "boolean",
+      "title": "Has Approved Official Mileage"
+     },
+     "is_test_fixture": {
+      "type": "boolean",
+      "title": "Is Test Fixture"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "model_id",
+     "model_name",
+     "brand_name",
+     "category",
+     "name",
+     "engine_cc",
+     "fuel_type",
+     "transmission",
+     "model_year_from",
+     "model_year_to",
+     "model_year_verified",
+     "has_approved_official_mileage",
+     "is_test_fixture"
+    ],
+    "title": "VariantOut"
+   }
+  }
+ }
+}
