@@ -1,0 +1,35 @@
+# Render Blueprint for the FuelTrip API (free web service). The website is hosted on Vercel, the database on Neon.
+# Docs: https://render.com/docs/blueprint-spec  ·  Free-tier terms change: re-verify before relying on them.
+services:
+  - type: web
+    name: fueltrip-api
+    runtime: python
+    plan: free
+    region: singapore            # closest Render region to India (verify in the dashboard)
+    autoDeploy: true
+    buildCommand: pip install uv && uv sync --frozen --no-dev --package fueltrip-api
+    startCommand: >-
+      cd services/api && ../../.venv/bin/alembic upgrade head && cd ../.. &&
+      .venv/bin/uvicorn fueltrip_api.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: FUELTRIP_APP_ENV
+        value: production
+      - key: FUELTRIP_DATABASE_URL      # Neon connection string, set by you in the Render dashboard (secret)
+        sync: false
+      - key: FUELTRIP_CORS_ORIGINS      # your Vercel site, e.g. https://fueltrip.vercel.app (no trailing slash)
+        sync: false
+      - key: FUELTRIP_ROUTING_PROVIDER
+        value: valhalla,osrm
+      - key: FUELTRIP_VALHALLA_URL
+        value: https://valhalla1.openstreetmap.de
+      - key: FUELTRIP_VALHALLA_MIN_INTERVAL_S
+        value: "1.1"
+      - key: FUELTRIP_GEOCODING_PROVIDER
+        value: photon
+      - key: FUELTRIP_PROVIDER_USER_AGENT
+        value: "FuelTrip/0.1 (+https://github.com/Vaibhav-Hades/fueltrip)"
+      - key: FUELTRIP_RATE_LIMIT_PER_MINUTE
+        value: "60"

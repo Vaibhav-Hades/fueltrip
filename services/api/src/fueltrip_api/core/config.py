@@ -21,7 +21,8 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost,https://localhost,capacitor://localhost"
 
     # Providers (adapters). Public demo servers are for development only.
-    routing_provider: Literal["valhalla", "osrm", "fixture"] = "valhalla"
+    # One provider, or a comma-separated fallback chain in priority order, e.g. "valhalla,osrm".
+    routing_provider: str = "valhalla"
     valhalla_url: str = "http://localhost:8002"
     osrm_url: str = "https://router.project-osrm.org"
     geocoding_provider: Literal["photon", "nominatim", "fixture"] = "photon"
@@ -29,6 +30,8 @@ class Settings(BaseSettings):
     nominatim_url: str = "https://nominatim.openstreetmap.org"
     provider_user_agent: str = "FuelTrip-dev/0.1 (development; contact via repository)"
     provider_timeout_s: float = 15.0
+    # Public Valhalla (FOSSGIS) allows about 1 request per second per user and is for light use only.
+    valhalla_min_interval_s: float = 0.0
 
     # Behaviour
     rate_limit_per_minute: int = 120
@@ -43,6 +46,23 @@ class Settings(BaseSettings):
 
     # Test fixtures may only ever be served outside production.
     allow_test_fixtures: bool = Field(default=False)
+
+    @field_validator("database_url")
+    @classmethod
+    def _driver(cls, v: str) -> str:
+        """Hosted Postgres (Neon, Render...) hands out postgres:// or postgresql:// URLs; use the psycopg 3 driver."""
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix):]
+        return v
+
+    @field_validator("routing_provider")
+    @classmethod
+    def _routing(cls, v: str) -> str:
+        names = [n.strip() for n in v.split(",") if n.strip()]
+        if not names or any(n not in ("valhalla", "osrm", "fixture") for n in names):
+            raise ValueError("routing_provider: valhalla, osrm or fixture (comma-separated = fallback chain)")
+        return ",".join(names)
 
     @field_validator("allow_test_fixtures")
     @classmethod

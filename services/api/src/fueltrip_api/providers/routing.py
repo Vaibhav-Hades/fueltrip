@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import threading
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal, Protocol
@@ -71,6 +73,9 @@ class ValhallaProvider:
 
     def __init__(self, settings: Settings, client: httpx.Client | None = None) -> None:
         self.base = settings.valhalla_url.rstrip("/")
+        self._min_interval = settings.valhalla_min_interval_s
+        self._lock = threading.Lock()
+        self._last = 0.0
         self.client = client or httpx.Client(timeout=settings.provider_timeout_s,
                                              headers={"User-Agent": settings.provider_user_agent})
 
@@ -82,6 +87,12 @@ class ValhallaProvider:
             "units": "kilometers",
             "directions_type": "none",
         }
+        if self._min_interval > 0:  # polite spacing for shared public servers
+            with self._lock:
+                wait = self._last + self._min_interval - time.monotonic()
+                if wait > 0:
+                    time.sleep(wait)
+                self._last = time.monotonic()
         try:
             r = self.client.post(f"{self.base}/route", content=json.dumps(body),
                                  headers={"Content-Type": "application/json"})
@@ -172,11 +183,33 @@ class FixtureRoutingProvider:
         raise AppError("route_not_found", 422, {"provider": self.name})
 
 
-def build_routing_provider(settings: Settings) -> RoutingProvider:
-    if settings.routing_provider == "valhalla":
+class ChainRoutingProvider:
+    """Tries providers in order. Only an unavailable provider falls through; "no route" is a real answer."""
+
+    def __init__(self, providers: list[RoutingProvider]) -> None:
+        self.providers = providers
+        self.name = ",".join(p.name for p in providers)
+
+    def route(self, start: LatLon, destination: LatLon, category: Category) -> Route:
+        last: ProviderUnavailable | None = None
+        for p in self.providers:
+            try:
+                return p.route(start, destination, category)
+            except ProviderUnavailable as exc:
+                last = exc
+        raise last or ProviderUnavailable(self.name)
+
+
+def _one(name: str, settings: Settings) -> RoutingProvider:
+    if name == "valhalla":
         return ValhallaProvider(settings)
-    if settings.routing_provider == "osrm":
+    if name == "osrm":
         return OsrmProvider(settings)
     if not settings.allow_test_fixtures:
         raise RuntimeError("Fixture routing requires FUELTRIP_ALLOW_TEST_FIXTURES=true (never in production)")
     return FixtureRoutingProvider(Path(__file__).resolve().parents[3] / "tests" / "fixtures")
+
+
+def build_routing_provider(settings: Settings) -> RoutingProvider:
+    providers = [_one(n, settings) for n in settings.routing_provider.split(",")]
+    return providers[0] if len(providers) == 1 else ChainRoutingProvider(providers)

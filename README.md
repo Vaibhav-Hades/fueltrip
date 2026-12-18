@@ -4,6 +4,7 @@ Free fuel-trip planner for India: **how much petrol, how much money, and where a
 No login. Motorcycles, scooters and petrol cars. Responsive web app + Android (Capacitor).
 
 > Architecture and decisions: [`docs/FuelTrip-Architecture-Proposal.md`](docs/FuelTrip-Architecture-Proposal.md) (v0.4).
+> Deploying (Vercel + Render + Neon): [`docs/deployment.md`](docs/deployment.md).
 > What was built and verified: [`docs/implementation-report.md`](docs/implementation-report.md).
 
 ## Repository layout

@@ -11,7 +11,16 @@ from fueltrip_api.core.config import get_settings
 
 @lru_cache
 def get_engine(url: str | None = None) -> Engine:
-    return create_engine(url or get_settings().database_url, pool_pre_ping=True, future=True)
+    return create_engine(
+        url or get_settings().database_url,
+        pool_pre_ping=True,      # hosted databases (Neon) suspend when idle and drop connections
+        pool_recycle=240,
+        pool_size=5,
+        max_overflow=5,
+        # No server-side prepared statements: works behind PgBouncer-style poolers as well as direct connections.
+        connect_args={"prepare_threshold": None},
+        future=True,
+    )
 
 
 def session_factory(url: str | None = None) -> sessionmaker[Session]:
